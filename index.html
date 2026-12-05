@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inkwell Books — Online Bookstore</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="logo">Inkwell<span>.</span></div>
+    <nav class="nav">
+      <a href="#">Home</a><a href="#books">Books</a><a href="#genres">Genres</a><a href="#about">About</a>
+    </nav>
+    <div class="header-actions">
+      <input type="search" placeholder="Search books, authors…" class="search">
+      <button class="cart-btn">Cart <span class="cart-count">0</span></button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">New arrivals every week</p>
+      <h1>Find your next<br><em>favourite story.</em></h1>
+      <p>Thousands of hand-picked titles, delivered to your door.</p>
+      <a href="#books" class="btn">Shop now</a>
+    </div>
+    <div class="hero-books">
+      <div class="cover c1">The Silent Sea</div>
+      <div class="cover c2">Midnight Garden</div>
+      <div class="cover c3">Paper Moons</div>
+    </div>
+  </section>
+
+  <section id="genres" class="genres">
+    <button class="chip active">All</button><button class="chip">Fiction</button>
+    <button class="chip">Mystery</button><button class="chip">Science</button>
+    <button class="chip">History</button><button class="chip">Children</button>
+  </section>
+
+  <section id="books" class="books">
+    <h2>Bestsellers</h2>
+    <div class="grid">
+      <article class="card"><div class="cover c1">The Silent Sea</div><h3>The Silent Sea</h3><p class="author">Mara Ellis</p><div class="row"><span class="price">$18.99</span><button class="add">Add to cart</button></div></article>
+      <article class="card"><div class="cover c2">Midnight Garden</div><h3>Midnight Garden</h3><p class="author">J. R. Thorn</p><div class="row"><span class="price">$22.50</span><button class="add">Add to cart</button></div></article>
+      <article class="card"><div class="cover c3">Paper Moons</div><h3>Paper Moons</h3><p class="author">Aiko Sato</p><div class="row"><span class="price">$15.00</span><button class="add">Add to cart</button></div></article>
+      <article class="card"><div class="cover c4">Atlas of Stars</div><h3>Atlas of Stars</h3><p class="author">Dev Kapoor</p><div class="row"><span class="price">$29.99</span><button class="add">Add to cart</button></div></article>
+      <article class="card"><div class="cover c5">The Last Library</div><h3>The Last Library</h3><p class="author">Nora Quinn</p><div class="row"><span class="price">$19.75</span><button class="add">Add to cart</button></div></article>
+      <article class="card"><div class="cover c6">Small Wonders</div><h3>Small Wonders</h3><p class="author">Leo Hart</p><div class="row"><span class="price">$12.40</span><button class="add">Add to cart</button></div></article>
+    </div>
+  </section>
+
+  <section class="newsletter">
+    <h2>Join our reading club</h2>
+    <p>Get recommendations and 10% off your first order.</p>
+    <form onsubmit="return false"><input type="email" placeholder="Your email"><button class="btn">Subscribe</button></form>
+  </section>
+
+  <footer id="about" class="footer">
+    <p>© 2026 Inkwell Books · All rights reserved</p>
+  </footer>
+
+  <script>
+    let n = 0; const c = document.querySelector('.cart-count');
+    document.querySelectorAll('.add').forEach(b => b.onclick = () => { c.textContent = ++n; b.textContent = 'Added ✓'; });
+    document.querySelectorAll('.chip').forEach(ch => ch.onclick = () => {
+      document.querySelector('.chip.active').classList.remove('active'); ch.classList.add('active');
+    });
+  </script>
+</body>
+</html>
